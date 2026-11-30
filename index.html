@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e18" />
+  <title>ROADLINE — Motor District / Enhanced Build</title>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">R</span><div><b>ROADLINE</b><small>MOTOR DISTRICT</small></div></div>
+    <div class="top-stats"><div class="stat"><small>БАЛАНС</small><b id="money">$ 25 000</b></div><div class="stat"><small>ГАРАЖ</small><b id="car-count">1 АВТО</b></div></div>
+    <button class="icon-btn" id="pause-btn" title="Пауза">Ⅱ</button>
+  </header>
+
+  <aside class="left-rail">
+    <button class="nav-btn active" data-panel="home"><i>⌂</i><span>Обзор</span></button>
+    <button class="nav-btn" data-panel="dealer"><i>▤</i><span>Автосалон</span></button>
+    <button class="nav-btn" data-panel="garage"><i>◈</i><span>Гараж</span></button>
+    <button class="nav-btn" data-panel="tuning"><i>⚙</i><span>Тюнинг</span></button>
+    <button class="nav-btn" data-panel="activities"><i>旗</i><span>Заезды</span></button>
+  </aside>
+
+  <main class="dashboard" id="dashboard">
+    <section class="welcome-card glass">
+      <div class="eyebrow"><span class="live-dot"></span> MOTOR DISTRICT / СЕЗОН 01</div>
+      <h1>ТВОЙ ГОРОД.<br><em>ТВОИ ПРАВИЛА.</em></h1>
+      <p>Построй автосалон, собери коллекцию и стань главным именем района.</p>
+      <div class="welcome-actions"><button class="primary-btn" id="drive-btn">СЕСТЬ ЗА РУЛЬ <span>↗</span></button><button class="secondary-btn" id="map-btn">ИССЛЕДОВАТЬ МИР</button></div>
+    </section>
+    <section class="quick-grid">
+      <button class="quick-card glass" data-panel="dealer"><span class="quick-icon">▤</span><small>ТВОЙ БИЗНЕС</small><b>Автосалон</b><span class="card-arrow">↗</span></button>
+      <button class="quick-card glass" data-panel="garage"><span class="quick-icon">◈</span><small>КОЛЛЕКЦИЯ</small><b>Мой гараж</b><span class="card-arrow">↗</span></button>
+      <button class="quick-card glass" data-panel="activities"><span class="quick-icon">⌁</span><small>ЗАРАБОТОК</small><b>Активности</b><span class="card-arrow">↗</span></button>
+    </section>
+    <section class="bottom-strip glass"><div><small>ТЕКУЩАЯ ЦЕЛЬ</small><b id="objective">Займи свой первый выставочный слот</b></div><div class="progress"><span id="objective-progress"></span></div><button id="objective-btn">ОТКРЫТЬ ↗</button></section>
+  </main>
+
+  <section class="panel glass hidden" id="panel">
+    <div class="panel-head"><div><small class="eyebrow" id="panel-kicker">ROADLINE / DISTRICT</small><h2 id="panel-title">АВТОСАЛОН</h2></div><button class="close-btn" id="close-panel">×</button></div>
+    <div id="panel-content"></div>
+  </section>
+
+  <div class="drive-hud hidden" id="drive-hud">
+    <div class="speed"><b id="speed">000</b><span>KM/H</span></div>
+    <div class="gear" id="gear">D</div>
+    <div class="drive-hint">WASD — движение <span>SPACE — ручник</span> <span>F — выйти</span></div>
+  </div>
+  <div class="mini-map glass"><div class="map-label">MOTOR DISTRICT <span>● LIVE</span></div><canvas id="minimap" width="190" height="132"></canvas></div>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop hidden" id="modal"><div class="modal glass"><button class="close-btn" id="modal-close">×</button><div id="modal-content"></div></div></div>
+  <footer class="controls"><span><kbd>W A S D</kbd> ДВИЖЕНИЕ</span><span><kbd>F</kbd> ВОЙТИ / ВЫЙТИ</span><span><kbd>SHIFT</kbd> БЕГ</span><span><kbd>SPACE</kbd> РУЧНИК</span><span><kbd>ESC</kbd> ПАУЗА</span></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
